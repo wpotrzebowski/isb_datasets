@@ -2,165 +2,129 @@
   var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
   var live = document.getElementById("live");
   var count = document.getElementById("count");
-  var back = document.querySelector(".nav-back");
-  var next = document.querySelector(".nav-next");
-  var dots = Array.prototype.slice.call(document.querySelectorAll(".dot"));
+  var progress = document.getElementById("progress");
+  var fill = document.getElementById("progress-fill");
+  var prev = document.getElementById("prev");
+  var next = document.getElementById("next");
+  var toggle = document.getElementById("toggle");
   var index = 0;
+  var elapsed = 0;
+  var playing = true;
+  var finished = false;
+  var last = 0;
 
-  function plain(el) {
-    return (el.innerText || "").replace(/\s+/g, " ").trim();
+  function duration(i) {
+    var ms = Number(scenes[i].getAttribute("data-ms"));
+    return ms > 0 ? ms : 16000;
   }
 
-  function labelsOf(scene) {
-    var el = scene.querySelector("[data-labels]");
-    return el ? el.getAttribute("data-labels").split("|") : null;
+  function total() {
+    var sum = 0;
+    for (var i = 0; i < scenes.length; i++) sum += duration(i);
+    return sum;
   }
 
-  function syncAdvance(scene) {
-    var labels = labelsOf(scene);
-    if (!labels) return;
-    var step = Number(scene.getAttribute("data-step") || "0");
-    var max = labels.length - 1;
-    var text = labels[Math.min(step, max)];
-    scene.querySelectorAll("button.action[data-act='advance']").forEach(function (btn) {
-      btn.textContent = text;
-      btn.disabled = step >= max;
-    });
-    scene.querySelectorAll(".hotspot[data-act='advance']").forEach(function (hot) {
-      if (step >= max) hot.hidden = true;
-      else {
-        hot.hidden = false;
-        hot.setAttribute("aria-label", text);
-      }
-    });
-    scene.querySelectorAll("[data-at]").forEach(function (el) {
-      el.hidden = Number(el.getAttribute("data-at")) > step;
-    });
+  function plain(scene) {
+    var copy = scene.querySelector(".copy");
+    return ((copy && copy.innerText) || "").replace(/\s+/g, " ").trim();
   }
 
-  function syncRead(scene) {
-    var reads = Number(scene.getAttribute("data-reads") || "0");
-    var btn = scene.querySelector("button.action[data-act='read']");
-    var hot = scene.querySelector(".hotspot[data-act='read']");
-    var message = scene.querySelector(".message");
-    var twice = scene.querySelector(".read-twice");
-    var added = scene.querySelector(".added");
-    if (message) message.hidden = reads < 1;
-    if (twice) twice.hidden = reads < 2;
-    if (added) added.hidden = reads < 3;
-    var labels = [
-      "Read her message",
-      "Read it again",
-      "Add her to the follow-up plan",
-      "Added to the follow-up plan"
-    ];
-    var label = labels[Math.min(reads, 3)];
-    if (btn) {
-      btn.textContent = label;
-      btn.disabled = reads >= 3;
-    }
-    if (hot) {
-      if (reads >= 3) hot.hidden = true;
-      else {
-        hot.hidden = false;
-        hot.setAttribute("aria-label", label);
-      }
-    }
+  function updateToggle() {
+    var label = playing ? "Pause" : "Play";
+    toggle.textContent = label;
+    if (finished) toggle.setAttribute("aria-label", "Play from the beginning");
+    else toggle.setAttribute("aria-label", label);
   }
 
-  function syncDisk(scene) {
-    var done = scene.getAttribute("data-disk") === "1";
-    var btn = scene.querySelector("button.action[data-act='disk']");
-    var hot = scene.querySelector(".hotspot[data-act='disk']");
-    if (btn) {
-      btn.disabled = done;
-      btn.textContent = done ? "Disk space requested" : "Request more disk space";
-    }
-    if (hot) {
-      hot.hidden = done;
-      if (!done) hot.setAttribute("aria-label", "Request more disk space");
-    }
+  function updateProgress() {
+    var done = 0;
+    for (var i = 0; i < index; i++) done += duration(i);
+    done += Math.min(elapsed, duration(index));
+    var pct = total() === 0 ? 0 : Math.max(0, Math.min(100, (done / total()) * 100));
+    fill.style.width = pct + "%";
+    progress.setAttribute("aria-valuenow", String(Math.round(pct)));
   }
 
-  function syncScene(scene) {
-    if (scene.id === "scene-8") {
-      syncRead(scene);
-      syncDisk(scene);
-    } else {
-      syncAdvance(scene);
-    }
-  }
-
-  function show(i, announce) {
-    index = Math.max(0, Math.min(scenes.length - 1, i));
+  function render(announce) {
     scenes.forEach(function (scene, n) {
-      scene.hidden = n !== index;
+      if (n === index) scene.removeAttribute("hidden");
+      else scene.setAttribute("hidden", "");
     });
-    dots.forEach(function (dot, n) {
-      if (n === index) dot.setAttribute("aria-current", "step");
-      else dot.removeAttribute("aria-current");
-    });
-    back.disabled = index === 0;
+    var name = scenes[index].getAttribute("data-name") || "";
+    count.textContent = (index + 1) + " of " + scenes.length;
+    prev.disabled = index === 0;
     next.disabled = index === scenes.length - 1;
+    progress.setAttribute(
+      "aria-valuetext",
+      "Scene " + (index + 1) + " of " + scenes.length + ", " + name
+    );
     document.body.setAttribute("data-scene", String(index + 1));
-    count.textContent = (index + 1) + " / " + scenes.length;
+    updateToggle();
+    updateProgress();
     if (announce) {
-      var name = scenes[index].getAttribute("data-name") || "";
-      live.textContent = "Scene " + (index + 1) + " of " + scenes.length + ". " + name;
+      live.textContent = "Scene " + (index + 1) + " of " + scenes.length + ". " + plain(scenes[index]);
     }
-    window.scrollTo(0, 0);
   }
 
-  function focusAfter(btn, scene) {
-    if (!btn.hidden && !btn.disabled) return;
-    var fallback = scene.querySelector("button.action:not(:disabled)");
-    if (fallback) fallback.focus();
-    else if (!next.disabled) next.focus();
-    else if (!back.disabled) back.focus();
+  function go(n, announce) {
+    var dest = Math.max(0, Math.min(scenes.length - 1, n));
+    if (dest === index && !finished) return;
+    index = dest;
+    elapsed = 0;
+    finished = false;
+    last = 0;
+    render(announce);
   }
 
-  document.addEventListener("click", function (event) {
-    var btn = event.target.closest("[data-act]");
-    if (!btn || btn.disabled) return;
-    var scene = btn.closest(".scene");
-    if (!scene) return;
-    var act = btn.getAttribute("data-act");
-    if (act === "advance") {
-      var labels = labelsOf(scene);
-      if (!labels) return;
-      var step = Number(scene.getAttribute("data-step") || "0");
-      var max = labels.length - 1;
-      if (step >= max) return;
-      var nextStep = step + 1;
-      scene.setAttribute("data-step", String(nextStep));
-      syncAdvance(scene);
-      var fresh = scene.querySelector("[data-at='" + nextStep + "']");
-      if (fresh) live.textContent = plain(fresh);
-    } else if (act === "read") {
-      var reads = Number(scene.getAttribute("data-reads") || "0");
-      if (reads >= 3) return;
-      var nextReads = reads + 1;
-      scene.setAttribute("data-reads", String(nextReads));
-      syncRead(scene);
-      var bit = scene.querySelector("[data-read-at='" + nextReads + "']");
-      if (bit) live.textContent = plain(bit);
-    } else if (act === "disk") {
-      scene.setAttribute("data-disk", "1");
-      syncDisk(scene);
-      var note = scene.querySelector(".disk-ok");
-      if (note) live.textContent = plain(note);
-    }
-    focusAfter(btn, scene);
-  });
+  function replay() {
+    index = 0;
+    elapsed = 0;
+    finished = false;
+    playing = true;
+    last = 0;
+    render(true);
+  }
 
-  back.addEventListener("click", function () { show(index - 1, true); });
-  next.addEventListener("click", function () { show(index + 1, true); });
-  dots.forEach(function (dot, n) {
-    dot.addEventListener("click", function () {
-      show(n, true);
-      dot.focus();
-    });
-  });
+  function onToggle() {
+    if (finished) {
+      replay();
+      return;
+    }
+    playing = !playing;
+    last = 0;
+    updateToggle();
+  }
+
+  function tick(now) {
+    if (!last) last = now;
+    var dt = now - last;
+    last = now;
+    if (dt > 200) dt = 200;
+    if (playing && !finished) {
+      elapsed += dt;
+      if (elapsed >= duration(index)) {
+        if (index < scenes.length - 1) {
+          index += 1;
+          elapsed = 0;
+          render(true);
+        } else {
+          elapsed = duration(index);
+          finished = true;
+          playing = false;
+          updateToggle();
+          updateProgress();
+          live.textContent = "End of the walkthrough.";
+        }
+      } else {
+        updateProgress();
+      }
+    }
+    window.requestAnimationFrame(tick);
+  }
+
+  prev.addEventListener("click", function () { go(index - 1, true); });
+  next.addEventListener("click", function () { go(index + 1, true); });
+  toggle.addEventListener("click", onToggle);
 
   document.addEventListener("keydown", function (event) {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -168,22 +132,29 @@
     if (tag === "INPUT" || tag === "TEXTAREA") return;
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      show(index + 1, true);
+      go(index + 1, true);
     } else if (event.key === "ArrowLeft") {
       event.preventDefault();
-      show(index - 1, true);
+      go(index - 1, true);
     } else if (event.key === "Home") {
       event.preventDefault();
-      show(0, true);
+      go(0, true);
     } else if (event.key === "End") {
       event.preventDefault();
-      show(scenes.length - 1, true);
+      go(scenes.length - 1, true);
+    } else if (event.key === " " || event.key === "Spacebar") {
+      event.preventDefault();
+      onToggle();
     }
   });
 
-  scenes.forEach(syncScene);
+  document.addEventListener("visibilitychange", function () { last = 0; });
+
   var params = new URLSearchParams(window.location.search);
   var requested = Number(params.get("at") || "1");
   if (!requested || requested < 1) requested = 1;
-  show(Math.min(scenes.length, requested) - 1, false);
+  index = Math.min(scenes.length, requested) - 1;
+  if (params.get("paused") === "1") playing = false;
+  render(false);
+  window.requestAnimationFrame(tick);
 })();
