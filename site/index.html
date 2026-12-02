@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The future of life science</title>
+  <meta name="description" content="A click-through story of one day in the lab, 1 December 2032.">
+  <meta name="theme-color" content="#A7C947">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23A7C947'/%3E%3Ccircle cx='12' cy='16' r='5' fill='none' stroke='%231A1A1A' stroke-width='2'/%3E%3Ccircle cx='20' cy='16' r='5' fill='none' stroke='%231A1A1A' stroke-width='2'/%3E%3Cpath d='M17 16 H15' stroke='%231A1A1A' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="story.css">
+  <script src="story.js" defer></script>
+</head>
+<body data-scene="1">
+  <a class="skip" href="#story">Skip to the story</a>
+  <div class="limebar"></div>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div>
+        <h1>The future of life science</h1>
+        <p class="date">1 December 2032</p>
+      </div>
+      <p class="count" id="count">1 / 9</p>
+    </div>
+  </header>
+  <p id="live" class="sr-only" aria-live="polite"></p>
+  <noscript><p class="noscript">Turn on JavaScript to click through the day. The first scene is on this page.</p></noscript>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="wojtek-head" viewBox="0 0 200 150" overflow="visible">
+      <circle cx="100" cy="58" r="44" fill="#D06A38" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="54" cy="84" r="11" fill="#F7C9A8" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="146" cy="84" r="11" fill="#F7C9A8" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="100" cy="86" r="40" fill="#F7C9A8" stroke="#2A3338" stroke-width="3.5"/>
+      <path d="M76 50 C94 66 116 60 132 44" fill="none" stroke="#A24E28" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="84" cy="88" r="14" fill="none" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="116" cy="88" r="14" fill="none" stroke="#2A3338" stroke-width="3.5"/>
+      <path d="M98 88 H102" fill="none" stroke="#2A3338" stroke-width="3.5"/>
+      <path d="M70 88 H58" fill="none" stroke="#2A3338" stroke-width="3"/>
+      <path d="M130 88 H142" fill="none" stroke="#2A3338" stroke-width="3"/>
+      <circle cx="84" cy="89" r="2.7" fill="#2A3338"/>
+      <circle cx="116" cy="89" r="2.7" fill="#2A3338"/>
+      <path d="M88 106 Q100 118 112 106" fill="none" stroke="#2A3338" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="wojtek-stand" viewBox="0 0 200 400" overflow="visible">
+      <path d="M78 178 C46 214 40 262 54 304" fill="none" stroke="#2A3338" stroke-width="34" stroke-linecap="round"/>
+      <path d="M78 178 C46 214 40 262 54 304" fill="none" stroke="#FFFEFB" stroke-width="26" stroke-linecap="round"/>
+      <path d="M122 178 C154 214 160 262 146 304" fill="none" stroke="#2A3338" stroke-width="34" stroke-linecap="round"/>
+      <path d="M122 178 C154 214 160 262 146 304" fill="none" stroke="#FFFEFB" stroke-width="26" stroke-linecap="round"/>
+      <rect x="88" y="124" width="24" height="40" rx="6" fill="#F7C9A8" stroke="#2A3338" stroke-width="3"/>
+      <rect x="68" y="308" width="28" height="58" rx="8" fill="#3A7CA8" stroke="#2A3338" stroke-width="3.5"/>
+      <rect x="104" y="308" width="28" height="58" rx="8" fill="#3A7CA8" stroke="#2A3338" stroke-width="3.5"/>
+      <ellipse cx="80" cy="372" rx="22" ry="10" fill="#2A3338"/>
+      <ellipse cx="122" cy="372" rx="22" ry="10" fill="#2A3338"/>
+      <rect x="56" y="154" width="88" height="164" rx="18" fill="#FFFEFB" stroke="#2A3338" stroke-width="3.5"/>
+      <path d="M100 178 V308" fill="none" stroke="#2A3338" stroke-width="2.5"/>
+      <path d="M100 158 L74 200 L100 188 L126 200 Z" fill="#E7F4F6" stroke="#2A3338" stroke-width="3"/>
+      <path d="M90 160 L100 188 L110 160 Z" fill="#4C979F" stroke="#2A3338" stroke-width="2.5"/>
+      <path d="M100 170 L92 212 L100 228 L108 212 Z" fill="#045C64" stroke="#2A3338" stroke-width="2.5"/>
+      <circle cx="108" cy="236" r="4.5" fill="#F7FBFC" stroke="#2A3338" stroke-width="2"/>
+      <circle cx="108" cy="264" r="4.5" fill="#F7FBFC" stroke="#2A3338" stroke-width="2"/>
+      <rect x="66" y="268" width="24" height="22" rx="3" fill="none" stroke="#2A3338" stroke-width="2.5"/>
+      <rect x="114" y="268" width="22" height="22" rx="3" fill="none" stroke="#2A3338" stroke-width="2.5"/>
+      <circle cx="54" cy="308" r="13" fill="#F7C9A8" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="146" cy="308" r="13" fill="#F7C9A8" stroke="#2A3338" stroke-width="3.5"/>
+      <use href="#wojtek-head" x="0" y="0" width="200" height="150"/>
+    </symbol>
+    <symbol id="wojtek-home" viewBox="0 0 200 400" overflow="visible">
+      <path d="M78 178 C46 214 40 262 54 304" fill="none" stroke="#2A3338" stroke-width="34" stroke-linecap="round"/>
+      <path d="M78 178 C46 214 40 262 54 304" fill="none" stroke="#045C64" stroke-width="26" stroke-linecap="round"/>
+      <path d="M122 178 C154 214 160 262 146 304" fill="none" stroke="#2A3338" stroke-width="34" stroke-linecap="round"/>
+      <path d="M122 178 C154 214 160 262 146 304" fill="none" stroke="#045C64" stroke-width="26" stroke-linecap="round"/>
+      <rect x="88" y="124" width="24" height="40" rx="6" fill="#F7C9A8" stroke="#2A3338" stroke-width="3"/>
+      <rect x="68" y="308" width="28" height="58" rx="8" fill="#3A7CA8" stroke="#2A3338" stroke-width="3.5"/>
+      <rect x="104" y="308" width="28" height="58" rx="8" fill="#3A7CA8" stroke="#2A3338" stroke-width="3.5"/>
+      <ellipse cx="80" cy="372" rx="22" ry="10" fill="#2A3338"/>
+      <ellipse cx="122" cy="372" rx="22" ry="10" fill="#2A3338"/>
+      <rect x="56" y="154" width="88" height="164" rx="18" fill="#045C64" stroke="#2A3338" stroke-width="3.5"/>
+      <path d="M78 160 L100 206 L122 160" fill="#FFFEFB" stroke="#2A3338" stroke-width="3"/>
+      <circle cx="54" cy="308" r="13" fill="#F7C9A8" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="146" cy="308" r="13" fill="#F7C9A8" stroke="#2A3338" stroke-width="3.5"/>
+      <use href="#wojtek-head" x="0" y="0" width="200" height="150"/>
+    </symbol>
+    <symbol id="colleague" viewBox="0 0 200 400" overflow="visible">
+      <path d="M78 178 C46 214 40 262 54 304" fill="none" stroke="#2A3338" stroke-width="34" stroke-linecap="round"/>
+      <path d="M78 178 C46 214 40 262 54 304" fill="none" stroke="#FFFEFB" stroke-width="26" stroke-linecap="round"/>
+      <path d="M122 178 C154 214 160 262 146 304" fill="none" stroke="#2A3338" stroke-width="34" stroke-linecap="round"/>
+      <path d="M122 178 C154 214 160 262 146 304" fill="none" stroke="#FFFEFB" stroke-width="26" stroke-linecap="round"/>
+      <rect x="88" y="124" width="24" height="40" rx="6" fill="#E8B48A" stroke="#2A3338" stroke-width="3"/>
+      <rect x="68" y="308" width="28" height="58" rx="8" fill="#3A7CA8" stroke="#2A3338" stroke-width="3.5"/>
+      <rect x="104" y="308" width="28" height="58" rx="8" fill="#3A7CA8" stroke="#2A3338" stroke-width="3.5"/>
+      <ellipse cx="80" cy="372" rx="22" ry="10" fill="#2A3338"/>
+      <ellipse cx="122" cy="372" rx="22" ry="10" fill="#2A3338"/>
+      <rect x="56" y="154" width="88" height="164" rx="18" fill="#FFFEFB" stroke="#2A3338" stroke-width="3.5"/>
+      <path d="M100 178 V308" fill="none" stroke="#2A3338" stroke-width="2.5"/>
+      <path d="M100 158 L74 200 L100 188 L126 200 Z" fill="#E7F4F6" stroke="#2A3338" stroke-width="3"/>
+      <path d="M90 160 L100 188 L110 160 Z" fill="#4C979F" stroke="#2A3338" stroke-width="2.5"/>
+      <circle cx="108" cy="240" r="4.5" fill="#F7FBFC" stroke="#2A3338" stroke-width="2"/>
+      <circle cx="108" cy="268" r="4.5" fill="#F7FBFC" stroke="#2A3338" stroke-width="2"/>
+      <circle cx="54" cy="308" r="13" fill="#E8B48A" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="146" cy="308" r="13" fill="#E8B48A" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="100" cy="88" r="40" fill="#E8B48A" stroke="#2A3338" stroke-width="3.5"/>
+      <ellipse cx="100" cy="52" rx="46" ry="28" fill="#5C4033" stroke="#2A3338" stroke-width="3.5"/>
+      <rect x="50" y="72" width="26" height="72" rx="13" fill="#5C4033" stroke="#2A3338" stroke-width="3.5"/>
+      <rect x="124" y="72" width="26" height="72" rx="13" fill="#5C4033" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="56" cy="112" r="5" fill="#491F53" stroke="#2A3338" stroke-width="2.5"/>
+      <circle cx="144" cy="112" r="5" fill="#491F53" stroke="#2A3338" stroke-width="2.5"/>
+      <circle cx="84" cy="96" r="3" fill="#2A3338"/>
+      <circle cx="116" cy="96" r="3" fill="#2A3338"/>
+      <path d="M86 114 Q100 128 114 114" fill="none" stroke="#2A3338" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="boss" viewBox="0 0 200 400" overflow="visible">
+      <path d="M78 178 C46 214 40 262 54 304" fill="none" stroke="#2A3338" stroke-width="34" stroke-linecap="round"/>
+      <path d="M78 178 C46 214 40 262 54 304" fill="none" stroke="#FFFEFB" stroke-width="26" stroke-linecap="round"/>
+      <path d="M122 178 C154 214 160 262 146 304" fill="none" stroke="#2A3338" stroke-width="34" stroke-linecap="round"/>
+      <path d="M122 178 C154 214 160 262 146 304" fill="none" stroke="#FFFEFB" stroke-width="26" stroke-linecap="round"/>
+      <rect x="86" y="124" width="28" height="40" rx="6" fill="#F3CDB0" stroke="#2A3338" stroke-width="3"/>
+      <rect x="66" y="308" width="30" height="58" rx="8" fill="#3A7CA8" stroke="#2A3338" stroke-width="3.5"/>
+      <rect x="106" y="308" width="30" height="58" rx="8" fill="#3A7CA8" stroke="#2A3338" stroke-width="3.5"/>
+      <ellipse cx="80" cy="372" rx="22" ry="10" fill="#2A3338"/>
+      <ellipse cx="124" cy="372" rx="22" ry="10" fill="#2A3338"/>
+      <rect x="52" y="154" width="96" height="164" rx="18" fill="#FFFEFB" stroke="#2A3338" stroke-width="3.5"/>
+      <path d="M100 178 V308" fill="none" stroke="#2A3338" stroke-width="2.5"/>
+      <path d="M100 158 L72 202 L100 188 L128 202 Z" fill="#E7F4F6" stroke="#2A3338" stroke-width="3"/>
+      <path d="M90 160 L100 190 L110 160 Z" fill="#045C64" stroke="#2A3338" stroke-width="2.5"/>
+      <path d="M100 172 L91 214 L100 230 L109 214 Z" fill="#045C64" stroke="#2A3338" stroke-width="2.5"/>
+      <circle cx="54" cy="308" r="13" fill="#F3CDB0" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="146" cy="308" r="13" fill="#F3CDB0" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="100" cy="62" r="42" fill="#C5CED4" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="100" cy="90" r="42" fill="#F3CDB0" stroke="#2A3338" stroke-width="3.5"/>
+      <path d="M68 78 H90" fill="none" stroke="#2A3338" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M110 78 H132" fill="none" stroke="#2A3338" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="82" cy="96" r="3" fill="#2A3338"/>
+      <circle cx="118" cy="96" r="3" fill="#2A3338"/>
+      <path d="M88 116 Q100 126 112 116" fill="none" stroke="#2A3338" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="neighbour" viewBox="0 0 200 250" overflow="visible">
+      <rect x="34" y="148" width="132" height="96" rx="18" fill="#4C979F" stroke="#2A3338" stroke-width="3.5"/>
+      <path d="M76 150 L100 198 L124 150" fill="#FFFEFB" stroke="#2A3338" stroke-width="3"/>
+      <circle cx="100" cy="78" r="46" fill="#2C2420" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="100" cy="102" r="40" fill="#C98A62" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="84" cy="104" r="3" fill="#2A3338"/>
+      <circle cx="116" cy="104" r="3" fill="#2A3338"/>
+      <path d="M88 122 Q100 134 112 122" fill="none" stroke="#2A3338" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="staff" viewBox="0 0 200 250" overflow="visible">
+      <rect x="36" y="150" width="128" height="96" rx="16" fill="#FFFEFB" stroke="#2A3338" stroke-width="3.5"/>
+      <path d="M78 152 L100 196 L122 152" fill="#4C979F" stroke="#2A3338" stroke-width="3"/>
+      <circle cx="100" cy="78" r="44" fill="#3A2A28" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="100" cy="36" r="16" fill="#3A2A28" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="100" cy="104" r="40" fill="#E7B896" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="84" cy="104" r="13" fill="none" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="116" cy="104" r="13" fill="none" stroke="#2A3338" stroke-width="3.5"/>
+      <path d="M97 104 H103" fill="none" stroke="#2A3338" stroke-width="3"/>
+      <circle cx="84" cy="105" r="2.6" fill="#2A3338"/>
+      <circle cx="116" cy="105" r="2.6" fill="#2A3338"/>
+      <path d="M88 122 Q100 132 112 122" fill="none" stroke="#2A3338" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="bottle-coral" viewBox="0 0 50 110">
+      <rect x="8" y="26" width="34" height="76" rx="12" fill="#F7FBFC"/>
+      <rect x="12" y="58" width="26" height="36" rx="6" fill="#E48B8B"/>
+      <rect x="14" y="36" width="8" height="16" rx="3" fill="#FFFFFF"/>
+      <rect x="18" y="4" width="14" height="26" rx="4" fill="#F7FBFC"/>
+      <rect x="8" y="26" width="34" height="76" rx="12" fill="none" stroke="#2A3338" stroke-width="3"/>
+      <rect x="18" y="4" width="14" height="26" rx="4" fill="none" stroke="#2A3338" stroke-width="3"/>
+    </symbol>
+    <symbol id="bottle-green" viewBox="0 0 50 110">
+      <rect x="8" y="26" width="34" height="76" rx="12" fill="#F7FBFC"/>
+      <rect x="12" y="54" width="26" height="40" rx="6" fill="#7ECA6E"/>
+      <rect x="14" y="36" width="8" height="16" rx="3" fill="#FFFFFF"/>
+      <rect x="18" y="4" width="14" height="26" rx="4" fill="#F7FBFC"/>
+      <rect x="8" y="26" width="34" height="76" rx="12" fill="none" stroke="#2A3338" stroke-width="3"/>
+      <rect x="18" y="4" width="14" height="26" rx="4" fill="none" stroke="#2A3338" stroke-width="3"/>
+    </symbol>
+    <symbol id="bottle-pink" viewBox="0 0 50 110">
+      <rect x="8" y="26" width="34" height="76" rx="12" fill="#F7FBFC"/>
+      <rect x="12" y="60" width="26" height="34" rx="6" fill="#F2A3B0"/>
+      <rect x="14" y="36" width="8" height="16" rx="3" fill="#FFFFFF"/>
+      <rect x="18" y="4" width="14" height="26" rx="4" fill="#F7FBFC"/>
+      <rect x="8" y="26" width="34" height="76" rx="12" fill="none" stroke="#2A3338" stroke-width="3"/>
+      <rect x="18" y="4" width="14" height="26" rx="4" fill="none" stroke="#2A3338" stroke-width="3"/>
+    </symbol>
+    <symbol id="bottle-blue" viewBox="0 0 50 110">
+      <rect x="12" y="28" width="26" height="74" rx="10" fill="#F7FBFC"/>
+      <rect x="16" y="52" width="18" height="42" rx="5" fill="#7EBFEC"/>
+      <rect x="18" y="36" width="6" height="14" rx="2" fill="#FFFFFF"/>
+      <rect x="18" y="4" width="14" height="28" rx="4" fill="#F7FBFC"/>
+      <rect x="12" y="28" width="26" height="74" rx="10" fill="none" stroke="#2A3338" stroke-width="3"/>
+      <rect x="18" y="4" width="14" height="28" rx="4" fill="none" stroke="#2A3338" stroke-width="3"/>
+    </symbol>
+    <symbol id="bottle-mint" viewBox="0 0 50 110">
+      <rect x="8" y="26" width="34" height="76" rx="12" fill="#F7FBFC"/>
+      <rect x="12" y="62" width="26" height="32" rx="6" fill="#B6E09A"/>
+      <rect x="14" y="36" width="8" height="16" rx="3" fill="#FFFFFF"/>
+      <rect x="18" y="4" width="14" height="26" rx="4" fill="#F7FBFC"/>
+      <rect x="8" y="26" width="34" height="76" rx="12" fill="none" stroke="#2A3338" stroke-width="3"/>
+      <rect x="18" y="4" width="14" height="26" rx="4" fill="none" stroke="#2A3338" stroke-width="3"/>
+    </symbol>
+    <symbol id="flask" viewBox="0 0 80 110">
+      <path d="M30 16 H50 V38 L68 96 Q70 104 60 104 H20 Q10 104 12 96 L30 38 Z" fill="#F7FBFC"/>
+      <path d="M20 70 H60 L56 100 H24 Z" fill="#8FD0F2"/>
+      <path d="M30 16 H50 V38 L68 96 Q70 104 60 104 H20 Q10 104 12 96 L30 38 Z" fill="none" stroke="#2A3338" stroke-width="3.5" stroke-linejoin="round"/>
+      <rect x="26" y="4" width="28" height="14" rx="3" fill="#E3A45C" stroke="#2A3338" stroke-width="3"/>
+    </symbol>
+    <symbol id="tube-coral" viewBox="0 0 28 72">
+      <rect x="5" y="4" width="18" height="62" rx="9" fill="#F7FBFC"/>
+      <rect x="8" y="30" width="12" height="30" rx="6" fill="#E48B8B"/>
+      <rect x="5" y="4" width="18" height="62" rx="9" fill="none" stroke="#2A3338" stroke-width="3"/>
+    </symbol>
+    <symbol id="tube-blue" viewBox="0 0 28 72">
+      <rect x="5" y="4" width="18" height="62" rx="9" fill="#F7FBFC"/>
+      <rect x="8" y="34" width="12" height="26" rx="6" fill="#7EBFEC"/>
+      <rect x="5" y="4" width="18" height="62" rx="9" fill="none" stroke="#2A3338" stroke-width="3"/>
+    </symbol>
+    <symbol id="tube-yellow" viewBox="0 0 28 72">
+      <rect x="5" y="4" width="18" height="62" rx="9" fill="#F7FBFC"/>
+      <rect x="8" y="28" width="12" height="32" rx="6" fill="#F2D16B"/>
+      <rect x="5" y="4" width="18" height="62" rx="9" fill="none" stroke="#2A3338" stroke-width="3"/>
+    </symbol>
+    <symbol id="mug" viewBox="0 0 90 70">
+      <rect x="8" y="20" width="52" height="40" rx="8" fill="#FFFEFB"/>
+      <ellipse cx="34" cy="22" rx="22" ry="7" fill="#6B3E2A"/>
+      <rect x="8" y="20" width="52" height="40" rx="8" fill="none" stroke="#2A3338" stroke-width="3.5"/>
+      <path d="M60 30 H70 A12 12 0 0 1 70 50 H60" fill="none" stroke="#2A3338" stroke-width="3.5"/>
+    </symbol>
+    <symbol id="phone-off" viewBox="0 0 120 210">
+      <rect x="6" y="6" width="108" height="198" rx="16" fill="#2A3338"/>
+      <rect x="16" y="28" width="88" height="158" rx="6" fill="#1B2830"/>
+      <circle cx="60" cy="18" r="4" fill="#A7C947"/>
+      <circle cx="78" cy="70" r="8" fill="#A7C947" stroke="#F7FBF4" stroke-width="2"/>
+    </symbol>
+    <symbol id="phone-on" viewBox="0 0 120 210">
+      <rect x="6" y="6" width="108" height="198" rx="16" fill="#2A3338"/>
+      <rect x="16" y="28" width="88" height="158" rx="6" fill="#F7FBF4"/>
+      <rect x="16" y="28" width="88" height="36" fill="#A7C947"/>
+      <circle cx="60" cy="18" r="4" fill="#A7C947"/>
+      <text x="60" y="52" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="13" font-weight="700" fill="#1A1A1A">2032</text>
+      <text x="60" y="100" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="13" font-weight="700" fill="#045C64">1 December</text>
+      <text x="60" y="124" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="12" fill="#1A1A1A">Wednesday</text>
+    </symbol>
+    <symbol id="pipette" viewBox="0 0 36 140">
+      <rect x="8" y="4" width="20" height="28" rx="4" fill="#A7C947" stroke="#2A3338" stroke-width="3"/>
+      <rect x="14" y="28" width="8" height="78" fill="#E7EEF2" stroke="#2A3338" stroke-width="3"/>
+      <polygon points="14,104 22,104 18,132" fill="#F7FBFC" stroke="#2A3338" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="robot" viewBox="0 0 140 180">
+      <rect x="48" y="8" width="44" height="40" rx="12" fill="#F7FBFC" stroke="#2A3338" stroke-width="3.5"/>
+      <circle cx="62" cy="28" r="4" fill="#2A3338"/>
+      <circle cx="80" cy="28" r="4" fill="#2A3338"/>
+      <path d="M64 40 H78" fill="none" stroke="#2A3338" stroke-width="3" stroke-linecap="round"/>
+      <line x1="70" y1="8" x2="70" y2="0" stroke="#2A3338" stroke-width="3"/>
+      <circle cx="70" cy="3" r="5" fill="#C5CED4" stroke="#2A3338" stroke-width="3"/>
+      <rect x="28" y="58" width="84" height="72" rx="12" fill="#E7EEF2" stroke="#2A3338" stroke-width="3.5"/>
+      <rect x="42" y="72" width="56" height="28" rx="4" fill="#C5CED4" stroke="#2A3338" stroke-width="3"/>
+      <rect x="6" y="74" width="22" height="14" rx="7" fill="#E7EEF2" stroke="#2A3338" stroke-width="3"/>
+      <rect x="112" y="74" width="22" height="14" rx="7" fill="#E7EEF2" stroke="#2A3338" stroke-width="3"/>
+      <rect x="36" y="136" width="68" height="16" rx="8" fill="#2A3338"/>
+      <circle cx="52" cy="86" r="4" fill="#8A949A"/>
+    </symbol>
+  </svg>
+
+  <main id="story">
+    <div class="wrap">
+      <section class="scene" id="scene-1" data-scene="1" data-step="0" data-name="First coffee">
+        <div class="scene-grid">
+          <div class="stage">
+            <svg class="scene-art" viewBox="0 0 800 500" role="img" aria-labelledby="t1">
+              <title id="t1">Rain on a window. A person with round glasses and auburn hair, in a teal sweater, stands at a table with coffee and a phone.</title>
+              <rect width="800" height="500" fill="#B7DFF5"/>
+              <rect x="28" y="20" width="300" height="250" rx="10" fill="#FFFEFB" stroke="#2A3338" stroke-width="3.5"/>
+              <rect x="44" y="36" width="268" height="218" fill="#7EAFCF" stroke="#2A3338" stroke-width="3.5"/>
+              <ellipse cx="130" cy="230" rx="100" ry="28" fill="#6A9AB8"/>
+              <ellipse cx="250" cy="238" rx="70" ry="22" fill="#5E8EAE"/>
+              <line x1="178" y1="36" x2="178" y2="254" stroke="#2A3338" stroke-width="3.5"/>
+              <line x1="44" y1="145" x2="312" y2="145" stroke="#2A3338" stroke-width="3.5"/>
+              <g clip-path="url(#clip-w1)" fill="none" stroke="#F7FBFE" stroke-width="3" stroke-linecap="round">
+                <line class="raindrop" x1="70" y1="50" x2="60" y2="78"/>
+                <line class="raindrop" x1="110" y1="70" x2="100" y2="102"/>
+                <line class="raindrop" x1="150" y1="46" x2="140" y2="76"/>
+                <line class="raindrop" x1="210" y1="60" x2="198" y2="92"/>
+                <line class="raindrop" x1="250" y1="48" x2="240" y2="80"/>
+                <line class="raindrop" x1="290" y1="66" x2="278" y2="98"/>
+                <line class="raindrop" x1="96" y1="120" x2="86" y2="150"/>
+              </g>
+              <clipPath id="clip-w1"><rect x="44" y="36" width="268" height="218"/></clipPath>
+              <use href="#wojtek-home" x="520" y="20" width="250" height="470"/>
+              <rect x="0" y="348" width="800" height="152" fill="#E3A45C"/>
+              <rect x="0" y="336" width="800" height="18" fill="#C4843E" stroke="#2A3338" stroke-width="3"/>
+              <use href="#mug" x="70" y="286" width="110" height="86"/>
+              <path class="steam" d="M100 278 Q88 256 104 238" fill="none" stroke="#F7FBFE" stroke-width="4" stroke-linecap="round"/>
+              <path class="steam" d="M128 274 Q142 252 126 232" fill="none" stroke="#F7FBFE" stroke-width="4" stroke-linecap="round"/>
+              <g>
+                <ellipse cx="250" cy="318" rx="16" ry="10" fill="#7ECA6E" stroke="#2A3338" stroke-width="3"/>
+                <rect x="240" y="316" width="20" height="32" rx="4" fill="#C4843E" stroke="#2A3338" stroke-width="3"/>
+                <ellipse cx="232" cy="304" rx="16" ry="11" fill="#7ECA6E" stroke="#2A3338" stroke-width="3"/>
+                <ellipse cx="268" cy="302" rx="16" ry="11" fill="#A7C947" stroke="#2A3338" stroke-width="3"/>
+              </g>
+              <use class="only-0" href="#phone-off" x="348" y="128" width="144" height="220"/>
+              <use class="need-1" href="#phone-on" x="348" y="128" width="144" height="220"/>
+            </svg>
+            <button type="button" class="hotspot" data-act="advance" data-chip="Phone" aria-label="Pick up the phone"></button>
+          </div>
+          <div class="copy">
+            <h2>First coffee</h2>
+            <p>Rain on the window. First coffee. Pick up the phone.</p>
+            <p class="hint">Arrow keys turn the page.</p>
+            <div class="reveals">
+              <p data-at="1" hidden>The screen lights up. It is 1 December 2032.</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="action" data-act="advance" data-labels="Pick up the phone|Phone in hand">Pick up the phone</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-2" data-scene="2" data-step="0" data-name="Overnight" hidden>
+        <div class="scene-grid">
+          <div class="stage">
+            <svg class="scene-art" viewBox="0 0 800 500" role="img" aria-labelledby="t2">
+              <title id="t2">The same person looks at a large phone. The screen shows an agent summary and a chart with one outlier.</title>
+              <rect width="800" height="500" fill="#B7DFF5"/>
+              <rect x="24" y="18" width="220" height="150" rx="8" fill="#FFFEFB" stroke="#2A3338" stroke-width="3.5"/>
+              <rect x="36" y="30" width="196" height="126" fill="#7EAFCF" stroke="#2A3338" stroke-width="3"/>
+              <g fill="none" stroke="#F7FBFE" stroke-width="3" stroke-linecap="round">
+                <line class="raindrop" x1="60" y1="40" x2="52" y2="66"/>
+                <line class="raindrop" x1="100" y1="48" x2="90" y2="76"/>
+                <line class="raindrop" x1="150" y1="36" x2="140" y2="64"/>
+                <line class="raindrop" x1="190" y1="52" x2="180" y2="80"/>
+              </g>
+              <rect x="300" y="24" width="470" height="452" rx="28" fill="#2A3338"/>
+              <rect x="322" y="64" width="426" height="386" rx="10" fill="#F7FBF4"/>
+              <rect x="322" y="64" width="426" height="58" fill="#A7C947"/>
+              <text x="535" y="102" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="28" font-weight="700" fill="#1A1A1A">Agents</text>
+              <text x="535" y="168" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="26" font-weight="700" fill="#045C64">1 outlier</text>
+              <line x1="380" y1="310" x2="680" y2="310" stroke="#2A3338" stroke-width="3.5"/>
+              <line x1="380" y1="310" x2="380" y2="200" stroke="#2A3338" stroke-width="3.5"/>
+              <circle cx="440" cy="276" r="7" fill="#045C64"/>
+              <circle cx="500" cy="250" r="7" fill="#045C64"/>
+              <circle cx="560" cy="228" r="7" fill="#045C64"/>
+              <circle cx="630" cy="274" r="9" fill="#C4535A" stroke="#2A3338" stroke-width="2.5"/>
+              <g class="need-1">
+                <rect x="360" y="340" width="350" height="84" rx="12" fill="#D5E8EA" stroke="#2A3338" stroke-width="3"/>
+                <text x="535" y="376" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="22" font-weight="700" fill="#045C64">Facility replied</text>
+                <text x="535" y="404" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" fill="#1A1A1A">One parameter slightly off</text>
+              </g>
+              <use href="#wojtek-home" x="10" y="150" width="280" height="360"/>
+            </svg>
+            <button type="button" class="hotspot" data-act="advance" data-chip="Thread" aria-label="Open the agent thread"></button>
+          </div>
+          <div class="copy">
+            <h2>Overnight</h2>
+            <p>Overnight, AI agents processed, analysed and plotted last week's experiment data. It arrived yesterday evening.</p>
+            <p>They flagged one outlier that disagrees with earlier results and asked the research infrastructure to explain it.</p>
+            <div class="reveals">
+              <div class="card" data-at="1" hidden>
+                <p class="who">Agents</p>
+                <p class="bubble you">One outlier disagrees with the earlier results. Can the facility explain it?</p>
+                <p class="who">Facility agent</p>
+                <p class="bubble agent">Checked the experiment logs. One parameter was slightly off. Passed to the staff scientist who ran the measurement.</p>
+              </div>
+            </div>
+            <div class="actions">
+              <button type="button" class="action" data-act="advance" data-labels="Open the agent thread|Thread open">Open the agent thread</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-3" data-scene="3" data-step="0" data-name="A correlation" hidden>
+        <div class="scene-grid">
+          <div class="stage">
+            <svg class="scene-art" viewBox="0 0 800 500" role="img" aria-labelledby="t3">
+              <title id="t3">A scatter plot of two parameters, with one coral outlier off the line, beside the scientist in a white lab coat and round glasses.</title>
+              <rect width="800" height="500" fill="#B7DFF5"/>
+              <rect x="0" y="440" width="800" height="60" fill="#8EC0DE"/>
+              <rect x="28" y="24" width="450" height="452" rx="16" fill="#FFFEFB" stroke="#2A3338" stroke-width="3.5"/>
+              <line x1="78" y1="400" x2="440" y2="400" stroke="#2A3338" stroke-width="3.5"/>
+              <line x1="78" y1="400" x2="78" y2="70" stroke="#2A3338" stroke-width="3.5"/>
+              <text x="450" y="430" font-family="Lato, Arial, sans-serif" font-size="26" font-weight="700" fill="#1A1A1A">A</text>
+              <text x="48" y="78" font-family="Lato, Arial, sans-serif" font-size="26" font-weight="700" fill="#1A1A1A">B</text>
+              <circle cx="130" cy="348" r="8" fill="#045C64"/>
+              <circle cx="175" cy="310" r="8" fill="#045C64"/>
+              <circle cx="220" cy="276" r="8" fill="#045C64"/>
+              <circle cx="270" cy="230" r="8" fill="#045C64"/>
+              <circle cx="320" cy="188" r="8" fill="#045C64"/>
+              <circle cx="365" cy="150" r="8" fill="#045C64"/>
+              <circle cx="410" cy="112" r="8" fill="#045C64"/>
+              <circle cx="300" cy="330" r="11" fill="#C4535A" stroke="#2A3338" stroke-width="2.5"/>
+              <text x="318" y="328" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700" fill="#1A1A1A">outlier</text>
+              <line class="need-1" x1="110" y1="366" x2="430" y2="96" stroke="#A7C947" stroke-width="7" stroke-linecap="round"/>
+              <g class="need-2">
+                <rect x="250" y="40" width="160" height="36" rx="10" fill="#A7C947" stroke="#2A3338" stroke-width="3"/>
+                <text x="330" y="64" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700" fill="#1A1A1A">Follow-up</text>
+              </g>
+              <use href="#wojtek-stand" x="500" y="36" width="270" height="450"/>
+            </svg>
+            <button type="button" class="hotspot" data-act="advance" data-chip="Plot" aria-label="Show the correlation"></button>
+          </div>
+          <div class="copy">
+            <h2>A correlation</h2>
+            <p>The summary shows a correlation between two parameters never noticed before.</p>
+            <div class="reveals">
+              <p data-at="1" hidden>Parameter A rises with parameter B. One point sits off the line.</p>
+              <div class="card" data-at="2" hidden>
+                <p class="who">You</p>
+                <p class="bubble you">Is that still there without the outlier?</p>
+                <p class="who">Agent</p>
+                <p class="bubble agent">Yes. The two parameters move together.</p>
+                <p class="who">You</p>
+                <p class="bubble you">Then this needs follow-up experiments.</p>
+                <p>Convinced this needs follow-up experiments.</p>
+              </div>
+            </div>
+            <div class="actions">
+              <button type="button" class="action" data-act="advance" data-labels="Show the correlation|Talk with the agent|Follow-up planned">Show the correlation</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-4" data-scene="4" data-step="0" data-name="At the office" hidden>
+        <div class="scene-grid">
+          <div class="stage">
+            <svg class="scene-art" viewBox="0 0 800 500" role="img" aria-labelledby="t4">
+              <title id="t4">In a lab with reagent bottles on a shelf, the scientist shows a result to a colleague. A conference poster hangs on the wall.</title>
+              <rect width="800" height="500" fill="#B7DFF5"/>
+              <rect x="20" y="400" width="760" height="100" fill="#F6D7A2" stroke="#2A3338" stroke-width="3.5"/>
+              <rect x="20" y="384" width="760" height="20" fill="#E3A45C" stroke="#2A3338" stroke-width="3.5"/>
+              <rect x="36" y="118" width="250" height="16" rx="3" fill="#E3A45C" stroke="#2A3338" stroke-width="3.5"/>
+              <rect x="48" y="36" width="10" height="90" fill="#D5DDE2" stroke="#2A3338" stroke-width="3"/>
+              <rect x="260" y="36" width="10" height="90" fill="#D5DDE2" stroke="#2A3338" stroke-width="3"/>
+              <use href="#bottle-coral" x="62" y="22" width="40" height="96"/>
+              <use href="#bottle-green" x="112" y="22" width="40" height="96"/>
+              <use href="#bottle-pink" x="162" y="22" width="40" height="96"/>
+              <use href="#bottle-blue" x="210" y="12" width="32" height="106"/>
+              <rect x="36" y="156" width="180" height="250" rx="6" fill="#FFFEFB" stroke="#2A3338" stroke-width="3.5"/>
+              <rect x="50" y="170" width="152" height="28" fill="#045C64"/>
+              <text x="126" y="190" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">POSTER</text>
+              <line x1="58" y1="360" x2="190" y2="360" stroke="#2A3338" stroke-width="3"/>
+              <line x1="58" y1="360" x2="58" y2="230" stroke="#2A3338" stroke-width="3"/>
+              <circle cx="90" cy="328" r="5" fill="#045C64"/>
+              <circle cx="120" cy="292" r="5" fill="#045C64"/>
+              <circle cx="155" cy="250" r="5" fill="#045C64"/>
+              <circle cx="168" cy="320" r="6" fill="#C4535A"/>
+              <g class="need-1">
+                <rect x="52" y="368" width="148" height="28" rx="8" fill="#A7C947" stroke="#2A3338" stroke-width="3"/>
+                <text x="126" y="388" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700" fill="#1A1A1A">DOI + data</text>
+              </g>
+              <use href="#colleague" x="280" y="78" width="210" height="410"/>
+              <use href="#wojtek-stand" x="510" y="70" width="230" height="430"/>
+            </svg>
+            <button type="button" class="hotspot" data-act="advance" data-chip="Poster" aria-label="Search the posters"></button>
+          </div>
+          <div class="copy">
+            <h2>At the office</h2>
+            <p>At the office, you show the result to a colleague. She's intrigued. It rings a bell.</p>
+            <p>She thinks she saw something similar on a poster at a conference last year.</p>
+            <div class="reveals">
+              <div class="card" data-at="1" hidden>
+                <p>The conference deposited every poster with a DOI and machine-readable metadata, so her agent searches them like any other dataset.</p>
+                <p>Within minutes a link appears in the shared collaboration space, with the poster's raw data.</p>
+                <p class="doi">doi:10.0000/example.conference.poster.2031</p>
+                <ul class="meta">
+                  <li>Year: 2031</li>
+                  <li>Type: conference poster</li>
+                  <li>Raw data: attached</li>
+                </ul>
+              </div>
+            </div>
+            <div class="actions">
+              <button type="button" class="action" data-act="advance" data-labels="Search the posters|Poster found">Search the posters</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-5" data-scene="5" data-step="0" data-name="This afternoon" hidden>
+        <div class="scene-grid">
+          <div class="stage">
+            <svg class="scene-art" viewBox="0 0 800 500" role="img" aria-labelledby="t5">
+              <title id="t5">A networking notice for this afternoon, and a frame where a suggested researcher appears.</title>
+              <rect width="800" height="500" fill="#C5E6F6"/>
+              <rect x="0" y="450" width="800" height="50" fill="#D5E8EA"/>
+              <line x1="24" y1="28" x2="200" y2="28" stroke="#2A3338" stroke-width="3"/>
+              <polygon points="36,28 70,28 53,58" fill="#A7C947" stroke="#2A3338" stroke-width="3"/>
+              <polygon points="70,28 104,28 87,58" fill="#4C979F" stroke="#2A3338" stroke-width="3"/>
+              <polygon points="104,28 138,28 121,58" fill="#491F53" stroke="#2A3338" stroke-width="3"/>
+              <rect x="36" y="100" width="390" height="230" rx="16" fill="#FFFEFB" stroke="#2A3338" stroke-width="3.5"/>
+              <path d="M90 175 Q90 130 140 130 Q190 130 190 175 V198 H90 Z" fill="#A7C947" stroke="#2A3338" stroke-width="3.5"/>
+              <rect x="124" y="198" width="32" height="10" rx="3" fill="#2A3338"/>
+              <circle cx="140" cy="118" r="8" fill="#491F53" stroke="#2A3338" stroke-width="3"/>
+              <text x="300" y="160" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="26" font-weight="700" fill="#045C64">This afternoon</text>
+              <text x="300" y="198" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="20" fill="#1A1A1A">Networking</text>
+              <text x="300" y="250" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" fill="#1A1A1A">Attendee list checked</text>
+              <rect class="only-0" x="448" y="80" width="304" height="350" rx="16" fill="#F7FBFC" stroke="#2A3338" stroke-width="3.5" stroke-dasharray="10 8"/>
+              <text class="only-0" x="600" y="250" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="20" font-weight="700" fill="#045C64">One person</text>
+              <g class="need-1">
+                <rect x="448" y="80" width="304" height="350" rx="16" fill="#FFFEFB" stroke="#2A3338" stroke-width="3.5"/>
+                <use href="#neighbour" x="500" y="110" width="190" height="210"/>
+              </g>
+              <g class="need-2">
+                <rect x="468" y="340" width="264" height="36" rx="8" fill="#F7FBF4" stroke="#2A3338" stroke-width="3"/>
+                <rect x="468" y="384" width="264" height="36" rx="8" fill="#F7FBF4" stroke="#2A3338" stroke-width="3"/>
+                <circle cx="490" cy="358" r="8" fill="#A7C947" stroke="#2A3338" stroke-width="2"/>
+                <circle cx="490" cy="402" r="8" fill="#A7C947" stroke="#2A3338" stroke-width="2"/>
+                <text x="508" y="364" font-family="Lato, Arial, sans-serif" font-size="16" fill="#1A1A1A">Similar system, 2030</text>
+                <text x="508" y="408" font-family="Lato, Arial, sans-serif" font-size="16" fill="#1A1A1A">Same parameters, 2031</text>
+              </g>
+            </svg>
+            <button type="button" class="hotspot" data-act="advance" data-chip="Person" aria-label="See the suggestion"></button>
+          </div>
+          <div class="copy">
+            <h2>This afternoon</h2>
+            <p>A notification: networking event this afternoon.</p>
+            <div class="reveals">
+              <p data-at="1" hidden>The agent checked the attendee list and suggests one person, a researcher from the neighbouring department.</p>
+              <div class="card" data-at="2" hidden>
+                <p>A quick look at his publications confirms he has worked on a very similar system.</p>
+                <ul class="meta">
+                  <li>A very similar system, 2030</li>
+                  <li>The same two parameters, 2031</li>
+                </ul>
+              </div>
+            </div>
+            <div class="actions">
+              <button type="button" class="action" data-act="advance" data-labels="See the suggestion|Check publications|Publications checked">See the suggestion</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-6" data-scene="6" data-step="0" data-name="The lab" hidden>
+        <div class="scene-grid">
+          <div class="stage">
+            <svg class="scene-art" viewBox="0 0 800 500" role="img" aria-labelledby="t6">
+              <title id="t6">The scientist pipettes at a lab bench beside an electronic lab notebook. An idle robot stands nearby. Reagent bottles line the shelf.</title>
+              <rect width="800" height="500" fill="#B7DFF5"/>
+              <rect x="16" y="300" width="520" height="160" fill="#F6D7A2" stroke="#2A3338" stroke-width="3.5"/>
+              <rect x="16" y="278" width="540" height="24" rx="3" fill="#E3A45C" stroke="#2A3338" stroke-width="3.5"/>
+              <rect x="36" y="318" width="86" height="52" rx="4" fill="#B7D99A" stroke="#2A3338" stroke-width="3"/>
+              <rect x="36" y="382" width="86" height="52" rx="4" fill="#B7D99A" stroke="#2A3338" stroke-width="3"/>
+              <circle cx="79" cy="344" r="4" fill="#F7FBFC" stroke="#2A3338" stroke-width="2"/>
+              <circle cx="79" cy="408" r="4" fill="#F7FBFC" stroke="#2A3338" stroke-width="2"/>
+              <line x1="160" y1="312" x2="160" y2="450" stroke="#2A3338" stroke-width="3"/>
+              <line x1="280" y1="312" x2="280" y2="450" stroke="#2A3338" stroke-width="3"/>
+              <line x1="400" y1="312" x2="400" y2="450" stroke="#2A3338" stroke-width="3"/>
+              <rect x="24" y="108" width="500" height="16" rx="3" fill="#E3A45C" stroke="#2A3338" stroke-width="3.5"/>
+              <rect x="40" y="28" width="10" height="88" fill="#D5DDE2" stroke="#2A3338" stroke-width="3"/>
+              <rect x="500" y="28" width="10" height="88" fill="#D5DDE2" stroke="#2A3338" stroke-width="3"/>
+              <use href="#bottle-coral" x="70" y="12" width="42" height="96"/>
+              <use href="#bottle-green" x="128" y="12" width="42" height="96"/>
+              <use href="#bottle-pink" x="186" y="12" width="42" height="96"/>
+              <use href="#bottle-blue" x="248" y="4" width="34" height="104"/>
+              <use href="#bottle-mint" x="300" y="12" width="42" height="96"/>
+              <use href="#flask" x="200" y="168" width="72" height="110"/>
+              <rect x="300" y="252" width="86" height="26" rx="4" fill="#E3A45C" stroke="#2A3338" stroke-width="3"/>
+              <use href="#tube-coral" x="308" y="196" width="22" height="72"/>
+              <use href="#tube-blue" x="334" y="196" width="22" height="72"/>
+              <use href="#tube-yellow" x="360" y="196" width="22" height="72"/>
+              <use href="#robot" x="430" y="300" width="100" height="140"/>
+              <rect x="40" y="318" width="210" height="130" rx="8" fill="#2A3338" stroke="#2A3338" stroke-width="3"/>
+              <rect x="52" y="330" width="186" height="104" rx="4" fill="#F7FBF4"/>
+              <text class="only-0" x="145" y="390" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="20" font-weight="700" fill="#045C64">Log in</text>
+              <rect class="need-1" x="66" y="342" width="150" height="14" rx="3" fill="#A7C947"/>
+              <rect class="need-2" x="66" y="366" width="140" height="8" rx="2" fill="#2A3338"/>
+              <rect class="need-2" x="66" y="382" width="120" height="8" rx="2" fill="#2A3338"/>
+              <rect class="need-2" x="66" y="398" width="90" height="8" rx="2" fill="#2A3338"/>
+              <circle class="need-3" cx="210" cy="408" r="12" fill="#A7C947" stroke="#2A3338" stroke-width="2"/>
+              <path class="need-3" d="M204 408 L208 413 L218 400" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+              <rect class="need-4" x="66" y="412" width="78" height="16" rx="4" fill="#045C64"/>
+              <polygon points="28,448 262,448 278,478 12,478" fill="#D5DDE2" stroke="#2A3338" stroke-width="3.5"/>
+              <use href="#wojtek-stand" x="540" y="48" width="240" height="450"/>
+              <g transform="translate(678,348) rotate(16)">
+                <use href="#pipette" width="30" height="100"/>
+              </g>
+            </svg>
+            <button type="button" class="hotspot" data-act="advance" data-chip="Notebook" aria-label="Log in and open an ELN"></button>
+          </div>
+          <div class="copy">
+            <h2>The lab</h2>
+            <p>The lab. You love pipetting and would rather do it than let a robot.</p>
+            <div class="reveals">
+              <p data-at="1" hidden>Logged in. A new electronic lab notebook session is open.</p>
+              <p class="eln" data-at="2" hidden>You dictate notes while working. <q>Samples pipetted by hand. Volumes match the protocol.</q></p>
+              <p data-at="3" hidden>Transcription checked. Saved to the LIMS.</p>
+              <p data-at="4" hidden>You tell the facility the samples are ready and will ship soon.</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="action" data-act="advance" data-labels="Log in and open an ELN|Dictate notes|Check and save to the LIMS|Tell the facility|Facility notified">Log in and open an ELN</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-7" data-scene="7" data-step="0" data-name="Group meeting" hidden>
+        <div class="scene-grid">
+          <div class="stage">
+            <svg class="scene-art" viewBox="0 0 800 500" role="img" aria-labelledby="t7">
+              <title id="t7">A group meeting. Three people in lab coats stand behind a table, with a screen on the wall.</title>
+              <rect width="800" height="500" fill="#B7DFF5"/>
+              <rect x="270" y="16" width="260" height="120" rx="10" fill="#F7FBF4" stroke="#2A3338" stroke-width="3.5"/>
+              <text class="only-0" x="400" y="86" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="24" font-weight="700" fill="#045C64">Last week?</text>
+              <g class="need-1">
+                <rect x="292" y="70" width="26" height="48" fill="#4C979F" stroke="#2A3338" stroke-width="2"/>
+                <rect x="328" y="48" width="26" height="70" fill="#045C64" stroke="#2A3338" stroke-width="2"/>
+                <rect x="364" y="36" width="26" height="82" fill="#A7C947" stroke="#2A3338" stroke-width="2"/>
+                <text x="408" y="78" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700" fill="#045C64">Landed</text>
+              </g>
+              <g class="need-2">
+                <rect x="408" y="96" width="100" height="28" rx="8" fill="#A7C947" stroke="#2A3338" stroke-width="2.5"/>
+                <text x="458" y="116" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" font-weight="700" fill="#1A1A1A">Sent</text>
+              </g>
+              <use href="#colleague" x="40" y="145" width="180" height="340"/>
+              <use href="#boss" x="280" y="125" width="200" height="380"/>
+              <use href="#wojtek-stand" x="530" y="145" width="190" height="350"/>
+              <rect x="20" y="372" width="760" height="26" rx="4" fill="#E3A45C" stroke="#2A3338" stroke-width="3.5"/>
+              <rect x="40" y="398" width="720" height="102" fill="#C4843E"/>
+              <g class="need-3">
+                <rect x="310" y="330" width="180" height="64" rx="10" fill="#A7C947" stroke="#2A3338" stroke-width="3"/>
+                <text x="400" y="358" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="20" font-weight="700" fill="#1A1A1A">4 ongoing</text>
+                <text x="400" y="380" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="14" fill="#1A1A1A">cost estimate</text>
+              </g>
+            </svg>
+            <button type="button" class="hotspot" data-act="advance" data-chip="Screen" aria-label="Check the live data"></button>
+          </div>
+          <div class="copy">
+            <h2>Group meeting</h2>
+            <p>Group meeting. The boss asks about last week's experiment.</p>
+            <div class="reveals">
+              <div data-at="1" hidden>
+                <p>Checking live, the processed data has just landed. You go through the preliminary results.</p>
+                <div class="nums">
+                  <div class="num"><b>Holds</b><span>Replicates agree</span></div>
+                  <div class="num"><b>1</b><span>Outlier still flagged</span></div>
+                </div>
+              </div>
+              <p data-at="2" hidden>You decide to send them to the bioinformatics unit.</p>
+              <div class="card" data-at="3" hidden>
+                <p>The financial controller needs to know how many ongoing experiments the ending grant is still paying for. You pull the numbers and give a preliminary cost estimate before the meeting ends.</p>
+                <div class="nums">
+                  <div class="num"><b>4</b><span>Ongoing experiments</span></div>
+                  <div class="num"><b>186 000 SEK</b><span>Preliminary estimate</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="actions">
+              <button type="button" class="action" data-act="advance" data-labels="Check the live data|Send to bioinformatics|Pull the numbers|Estimate given">Check the live data</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-8" data-scene="8" data-disk="0" data-reads="0" data-name="Two messages" hidden>
+        <div class="scene-grid">
+          <div class="stage">
+            <svg class="scene-art" viewBox="0 0 800 500" role="img" aria-labelledby="t8">
+              <title id="t8">Two messages on a desk: a storage warning, and a note from the staff scientist. Rain on the window.</title>
+              <rect width="800" height="500" fill="#B7DFF5"/>
+              <rect x="24" y="16" width="180" height="120" rx="8" fill="#FFFEFB" stroke="#2A3338" stroke-width="3"/>
+              <rect x="34" y="26" width="160" height="100" fill="#7EAFCF"/>
+              <g fill="none" stroke="#F7FBFE" stroke-width="3" stroke-linecap="round">
+                <line class="raindrop" x1="55" y1="36" x2="48" y2="58"/>
+                <line class="raindrop" x1="90" y1="40" x2="82" y2="64"/>
+                <line class="raindrop" x1="130" y1="34" x2="122" y2="58"/>
+                <line class="raindrop" x1="165" y1="44" x2="156" y2="68"/>
+              </g>
+              <rect x="24" y="150" width="360" height="320" rx="16" fill="#FFFEFB" stroke="#2A3338" stroke-width="3.5"/>
+              <text x="204" y="188" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="22" font-weight="700" fill="#045C64">Project storage</text>
+              <rect x="70" y="210" width="260" height="32" rx="8" fill="#E7EEF2" stroke="#2A3338" stroke-width="3"/>
+              <rect x="70" y="252" width="260" height="32" rx="8" fill="#E7EEF2" stroke="#2A3338" stroke-width="3"/>
+              <rect x="70" y="294" width="260" height="32" rx="8" fill="#E7EEF2" stroke="#2A3338" stroke-width="3"/>
+              <circle class="disk-low" cx="96" cy="226" r="6" fill="#C4535A"/>
+              <circle class="disk-ok" cx="96" cy="226" r="6" fill="#A7C947" stroke="#2A3338" stroke-width="2"/>
+              <circle cx="96" cy="268" r="6" fill="#C5CED4"/>
+              <circle cx="96" cy="310" r="6" fill="#C5CED4"/>
+              <text class="disk-low" x="204" y="380" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="42" font-weight="700" fill="#1A1A1A">94%</text>
+              <text class="disk-ok" x="204" y="372" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="28" font-weight="700" fill="#1A1A1A">More space</text>
+              <rect class="letter-shut" x="420" y="150" width="356" height="320" rx="16" fill="#FFFEFB" stroke="#2A3338" stroke-width="3.5"/>
+              <path class="letter-shut" d="M440 190 L598 300 L756 190" fill="none" stroke="#491F53" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+              <text class="letter-shut" x="598" y="380" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="22" font-weight="700" fill="#045C64">Staff scientist</text>
+              <g class="letter-open">
+                <rect x="420" y="150" width="356" height="320" rx="16" fill="#FFFEFB" stroke="#2A3338" stroke-width="3.5"/>
+                <rect x="420" y="150" width="12" height="320" fill="#491F53"/>
+                <use href="#staff" x="520" y="160" width="160" height="180"/>
+                <text x="598" y="360" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="18" font-weight="700" fill="#045C64">Not an instrument fault</text>
+                <text x="598" y="388" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="16" fill="#1A1A1A">The sample behaved differently</text>
+                <polygon class="star-note" points="700,168 708,190 732,190 712,204 720,226 700,212 680,226 688,204 668,190 692,190" fill="#A7C947" stroke="#2A3338" stroke-width="2.5"/>
+              </g>
+            </svg>
+            <button type="button" class="hotspot hotspot-disk" data-act="disk" data-chip="Disk" aria-label="Request more disk space"></button>
+            <button type="button" class="hotspot hotspot-read" data-act="read" data-chip="Message" aria-label="Read her message"></button>
+          </div>
+          <div class="copy">
+            <h2>Two messages</h2>
+            <p>Two messages as the day wraps up.</p>
+            <div class="card">
+              <p>Project storage is low.</p>
+              <div class="meter" aria-hidden="true"><span></span></div>
+              <p class="disk-low">94% full</p>
+              <p class="disk-ok">You log in and request more disk space. It takes a minute.</p>
+            </div>
+            <div class="message" data-read-at="1" hidden>
+              <p class="who">Staff scientist</p>
+              <p>The staff scientist looked into the odd parameter herself. It was not an instrument fault. The sample really behaved differently, and she suspects it is linked to the correlation from this morning.</p>
+              <p>The agents had marked it as an error.</p>
+              <p class="punch">She thinks it may be the most interesting point in the dataset.</p>
+            </div>
+            <p class="read-twice" data-read-at="2" hidden>You read her message twice.</p>
+            <p class="added" data-read-at="3" hidden>You add her to the follow-up experiment plan.</p>
+            <div class="actions">
+              <button type="button" class="action" data-act="disk">Request more disk space</button>
+              <button type="button" class="action" data-act="read">Read her message</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="scene-9" data-scene="9" data-step="0" data-name="Daily summary" hidden>
+        <div class="scene-grid">
+          <div class="stage">
+            <svg class="scene-art" viewBox="0 0 800 500" role="img" aria-labelledby="t9">
+              <title id="t9">A laptop on a desk by a window. A green hero badge appears when the day is summed up, and the rain has stopped.</title>
+              <rect width="800" height="500" fill="#B7DFF5"/>
+              <rect x="28" y="24" width="280" height="230" rx="10" fill="#FFFEFB" stroke="#2A3338" stroke-width="3.5"/>
+              <rect class="only-0" x="44" y="40" width="248" height="198" fill="#7EAFCF" stroke="#2A3338" stroke-width="3"/>
+              <rect class="need-1" x="44" y="40" width="248" height="198" fill="#8FCBF0" stroke="#2A3338" stroke-width="3"/>
+              <line x1="168" y1="40" x2="168" y2="238" stroke="#2A3338" stroke-width="3.5"/>
+              <line x1="44" y1="139" x2="292" y2="139" stroke="#2A3338" stroke-width="3.5"/>
+              <g class="only-0" fill="none" stroke="#F7FBFE" stroke-width="3" stroke-linecap="round">
+                <line class="raindrop" x1="70" y1="55" x2="60" y2="84"/>
+                <line class="raindrop" x1="110" y1="48" x2="100" y2="78"/>
+                <line class="raindrop" x1="200" y1="52" x2="190" y2="82"/>
+                <line class="raindrop" x1="250" y1="60" x2="238" y2="90"/>
+              </g>
+              <g class="need-1">
+                <g fill="none" stroke="#2A3338" stroke-width="3" stroke-linecap="round">
+                  <line x1="120" y1="68" x2="120" y2="52"/>
+                  <line x1="88" y1="100" x2="72" y2="100"/>
+                  <line x1="152" y1="100" x2="164" y2="100"/>
+                  <line x1="98" y1="78" x2="86" y2="66"/>
+                  <line x1="142" y1="78" x2="154" y2="66"/>
+                  <line x1="98" y1="122" x2="88" y2="132"/>
+                  <line x1="142" y1="122" x2="152" y2="132"/>
+                </g>
+                <circle cx="120" cy="100" r="24" fill="#F6D35A" stroke="#2A3338" stroke-width="3.5"/>
+                <ellipse cx="230" cy="80" rx="28" ry="16" fill="#FFFEFB" stroke="#2A3338" stroke-width="3"/>
+                <ellipse cx="252" cy="88" rx="22" ry="14" fill="#FFFEFB" stroke="#2A3338" stroke-width="3"/>
+              </g>
+              <use href="#wojtek-stand" x="300" y="40" width="220" height="420"/>
+              <rect x="0" y="400" width="800" height="100" fill="#E3A45C"/>
+              <rect x="0" y="388" width="800" height="16" fill="#C4843E" stroke="#2A3338" stroke-width="3"/>
+              <g class="only-0">
+                <rect x="250" y="268" width="250" height="140" rx="8" fill="#2A3338"/>
+                <rect x="264" y="282" width="222" height="112" rx="4" fill="#F7FBF4"/>
+                <text x="375" y="346" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="20" font-weight="700" fill="#045C64">Daily summary</text>
+              </g>
+              <g class="need-1">
+                <polygon points="240,360 520,360 548,400 212,400" fill="#C5CED4" stroke="#2A3338" stroke-width="3.5"/>
+                <line x1="240" y1="372" x2="520" y2="372" stroke="#2A3338" stroke-width="3"/>
+              </g>
+              <g class="need-1">
+                <circle cx="660" cy="150" r="86" fill="#A7C947" stroke="#2A3338" stroke-width="4"/>
+                <text x="660" y="162" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="36" font-weight="700" fill="#1A1A1A">HERO</text>
+              </g>
+            </svg>
+            <button type="button" class="hotspot" data-act="advance" data-chip="Summary" aria-label="Open the daily summary"></button>
+          </div>
+          <div class="copy">
+            <h2>Daily summary</h2>
+            <p>Daily summary. Tokens and compute used efficiently.</p>
+            <div class="reveals">
+              <div data-at="1" hidden>
+                <p>The dashboard shows a green hero badge.</p>
+                <p class="hero-badge">HERO</p>
+                <p>You close the laptop. Outside, it has stopped raining.</p>
+              </div>
+            </div>
+            <div class="actions">
+              <button type="button" class="action" data-act="advance" data-labels="Open the daily summary|Badge earned">Open the daily summary</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <nav class="dock" aria-label="Story">
+    <div class="wrap dock-inner">
+      <button type="button" class="nav-btn nav-back" aria-label="Previous scene">Back</button>
+      <div class="dots">
+        <button type="button" class="dot" aria-current="step" aria-label="Scene 1 of 9, First coffee"></button>
+        <button type="button" class="dot" aria-label="Scene 2 of 9, Overnight"></button>
+        <button type="button" class="dot" aria-label="Scene 3 of 9, A correlation"></button>
+        <button type="button" class="dot" aria-label="Scene 4 of 9, At the office"></button>
+        <button type="button" class="dot" aria-label="Scene 5 of 9, This afternoon"></button>
+        <button type="button" class="dot" aria-label="Scene 6 of 9, The lab"></button>
+        <button type="button" class="dot" aria-label="Scene 7 of 9, Group meeting"></button>
+        <button type="button" class="dot" aria-label="Scene 8 of 9, Two messages"></button>
+        <button type="button" class="dot" aria-label="Scene 9 of 9, Daily summary"></button>
+      </div>
+      <button type="button" class="nav-btn nav-next">Next</button>
+    </div>
+  </nav>
+</body>
+</html>
