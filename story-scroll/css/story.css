@@ -1,0 +1,186 @@
+/* A single scrolling document. No scene controls. */
+
+:root {
+  --lime: #a7c947;
+  --teal: #045c64;
+  --aqua: #4c979f;
+  --grape: #491f53;
+  --ink: #1a1a1a;
+  --paper: #f3f1eb;
+  --measure: 34ch;
+  --page: 1180px;
+  --serif: "Iowan Old Style", Palatino, "Palatino Linotype", "Book Antiqua", "Liberation Serif", Georgia, "Times New Roman", serif;
+  --sans: "Avenir Next", "Segoe UI", Inter, "Liberation Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.125rem, 1.02rem + 0.35vw, 1.3125rem);
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.story {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding-bottom: 12vh;
+}
+
+.mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 1.5rem;
+  flex-wrap: wrap;
+  padding: 1.6rem 4.5rem 1rem 1.5rem;
+  border-bottom: 2px solid var(--lime);
+}
+
+.brand {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  color: var(--teal);
+}
+
+h1 {
+  margin: 0 0 0 auto;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.passage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure));
+  column-gap: clamp(1.75rem, 4vw, 4.25rem);
+  align-items: center;
+  padding: clamp(3.25rem, 7vh, 5.75rem) 4.5rem clamp(3.25rem, 7vh, 5.75rem) 1.5rem;
+}
+
+.passage figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.passage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.prose {
+  max-width: min(var(--measure), 100%);
+  text-wrap: pretty;
+}
+
+.prose p {
+  margin: 0;
+}
+
+.prose p + p {
+  margin-top: 1.15em;
+}
+
+.rail {
+  position: fixed;
+  top: 18vh;
+  bottom: 18vh;
+  right: max(0.7rem, calc((100vw - var(--page)) / 2 - 22px));
+  width: 14px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rail-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 6px;
+  width: 2px;
+  background: rgba(4, 92, 100, 0.28);
+}
+
+.rail-mark {
+  position: absolute;
+  top: 0;
+  left: 1px;
+  width: 12px;
+  height: 40px;
+  background: var(--lime);
+  border: 2px solid var(--teal);
+  border-radius: 999px;
+}
+
+.top-progress {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(4, 92, 100, 0.16);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.top-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+@media (max-width: 860px) {
+  .rail {
+    display: none;
+  }
+
+  .top-progress {
+    display: block;
+  }
+
+  .mast {
+    padding: 1.15rem 1.25rem 0.9rem;
+  }
+
+  .passage {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.15rem;
+    padding: 1.6rem 0 2.4rem;
+  }
+
+  .prose {
+    padding: 0 1.25rem;
+  }
+}
+
+@media (max-width: 380px) {
+  h1 {
+    letter-spacing: 0.08em;
+  }
+}
